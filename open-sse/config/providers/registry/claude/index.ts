@@ -151,13 +151,8 @@ export const claudeProvider: RegistryEntry = {
       contextLength: 1000000,
       maxOutputTokens: 64000,
     },
-    {
-      id: "claude-sonnet-4-5-20250929",
-      name: "Claude Sonnet 4.5",
-      supportsXHighEffort: false,
-      contextLength: 200000,
-      maxOutputTokens: 64000,
-    },
+    // claude-sonnet-4-5-20250929 retired 2026-11-30; BUILT_IN_ALIASES forwards it to
+    // claude-sonnet-5-5 (https://platform.claude.com/docs/en/resources/model-deprecations).
     {
       id: "claude-haiku-4-5-20251001",
       name: "Claude Haiku 4.5",

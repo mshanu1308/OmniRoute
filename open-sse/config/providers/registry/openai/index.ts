@@ -90,7 +90,10 @@ export const openaiProvider: RegistryEntry = {
     { id: "gpt-4o-2024-11-20", name: "GPT-4o (Nov 2024)", contextLength: 128000 },
     { id: "gpt-4o", name: "GPT-4o", contextLength: 128000 },
     { id: "gpt-4o-mini", name: "GPT-4o Mini", contextLength: 128000 },
-    { id: "o3", name: "O3", contextLength: 200000, unsupportedParams: REASONING_UNSUPPORTED },
+    // o3 / o3-pro and the gpt-5 / -mini / -nano / -pro family shut down on 2026-12-11
+    // (https://developers.openai.com/api/docs/deprecations). The plain ids forward to
+    // their published replacements through BUILT_IN_ALIASES (modelDeprecation.ts); the
+    // -pro ids are rejected by MODEL_LIFECYCLE_RECORDS (modelLifecycle.ts).
     {
       id: "o3-mini",
       name: "O3 Mini",
