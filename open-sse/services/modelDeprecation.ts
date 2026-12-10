@@ -13,13 +13,17 @@ import { hasKnownProviderModel } from "./model.ts";
 // These are known renames/retirements across providers.
 // Format: deprecated ID → current ID
 const BUILT_IN_ALIASES: Record<string, string> = {
-  // Gemini legacy → current
-  "gemini-pro": "gemini-2.5-pro",
-  "gemini-pro-vision": "gemini-2.5-pro",
-  "gemini-1.5-pro": "gemini-2.5-pro",
-  "gemini-1.5-flash": "gemini-2.5-flash",
-  "gemini-1.0-pro": "gemini-2.5-pro",
-  "gemini-2.0-flash": "gemini-2.5-flash",
+  // Gemini legacy → current.
+  // Gemini 2.5 Pro and 2.5 Flash were deprecated on 2026-12-01 and Google now reroutes
+  // them server-side, so forwarding legacy ids onto them landed on a retired model.
+  // gemini-3.8-flash is the current GA Flash in the gemini registry and the model
+  // Google reroutes gemini-2.5-pro to.
+  "gemini-pro": "gemini-3.8-flash",
+  "gemini-pro-vision": "gemini-3.8-flash",
+  "gemini-1.5-pro": "gemini-3.8-flash",
+  "gemini-1.5-flash": "gemini-3.8-flash",
+  "gemini-1.0-pro": "gemini-3.8-flash",
+  "gemini-2.0-flash": "gemini-3.8-flash",
   "gemini-2.0-flash-lite": "gemini-3.1-flash-lite",
   "gemini-3.1-flash-lite-preview": "gemini-3.1-flash-lite",
   // #11503: the catalog spells this one with hyphens ("gemini-3-1-pro-high"); the
@@ -39,6 +43,27 @@ const BUILT_IN_ALIASES: Record<string, string> = {
   "claude-3-haiku-20240307": "claude-haiku-4-5-20251001",
   "claude-3-5-sonnet-latest": "claude-sonnet-4-6",
   "claude-3-5-haiku-latest": "claude-haiku-4-5-20251001",
+  // Claude Sonnet 4.5 retired 2026-11-30 (the retirement covers the undated id too);
+  // Anthropic names claude-sonnet-5-5 as the replacement. Providers that still serve
+  // the old id (e.g. Bedrock-style resellers) keep it via the provider-aware check.
+  "claude-sonnet-4-5-20250929": "claude-sonnet-5-5",
+  "claude-sonnet-4-5": "claude-sonnet-5-5",
+  "claude-sonnet-4.5": "claude-sonnet-5-5",
+
+  // OpenAI GPT-5 family and o3 shut down 2026-12-11. Targets are the replacements on
+  // https://developers.openai.com/api/docs/deprecations. gpt-6.2-sol carries
+  // targetFormat "openai-responses" and strips temperature/top_p in the openai
+  // registry, so a forwarded request is reshaped for Sol instead of only renamed.
+  // gpt-5-pro / o3-pro are NOT forwarded: their replacement needs reasoning.mode "pro",
+  // so they are rejected with guidance by MODEL_LIFECYCLE_RECORDS instead.
+  "gpt-5": "gpt-6.2-sol",
+  "gpt-5-2025-08-07": "gpt-6.2-sol",
+  "gpt-5-mini": "gpt-6.1-terra",
+  "gpt-5-mini-2025-08-07": "gpt-6.1-terra",
+  "gpt-5-nano": "gpt-6-luna",
+  "gpt-5-nano-2025-08-07": "gpt-6-luna",
+  o3: "gpt-6.2-sol",
+  "o3-2025-04-16": "gpt-6.2-sol",
 
   // Kimi/Moonshot — Fireworks long-path aliases (#265)
   "accounts/fireworks/models/kimi-k2p5": "moonshotai/Kimi-K2.5",

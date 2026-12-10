@@ -49,7 +49,7 @@ test("gemini registry exposes the flash-lite variants present in sibling subsyst
 test("port did not regress previously curated openai/gemini ids", () => {
   // Sanity guard: anchor models that must keep existing.
   const openaiIds = new Set(openaiProvider.models.map((m) => m.id));
-  for (const id of ["gpt-5.4", "gpt-4o", "gpt-4.1", "o3"] as const) {
+  for (const id of ["gpt-5.4", "gpt-4o", "gpt-4.1", "o4-mini"] as const) {
     assert.ok(openaiIds.has(id), `existing openai model ${id} must remain`);
   }
   const geminiIds = new Set(geminiProvider.models.map((m) => m.id));

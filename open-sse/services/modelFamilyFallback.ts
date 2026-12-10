@@ -131,15 +131,11 @@ const FAMILY_FALLBACK_TEMPLATES: Record<string, readonly string[]> = {
   "claude-opus-4-6": ["claude-opus-4-6-thinking", "claude-opus-4-5-20251101", "claude-sonnet-5"],
   "claude-opus-4-6-thinking": ["claude-opus-4-6", "claude-opus-4-5-20251101"],
 
-  // Claude Sonnet family — Sonnet 5 is the newest tier; degrade to 4.6 → 4.5 → 4.
-  "claude-sonnet-5-5": ["claude-sonnet-5", "claude-sonnet-4-6", "claude-sonnet-4-5-20250929"],
-  "claude-sonnet-5": [
-    "claude-sonnet-4-6",
-    "claude-sonnet-4-5-20250929",
-    "claude-sonnet-4-20250514",
-  ],
-  "claude-sonnet-4-6": ["claude-sonnet-4-5-20250929", "claude-sonnet-4-20250514"],
-  "claude-sonnet-4-5-20250929": ["claude-sonnet-4-6", "claude-sonnet-4-20250514"],
+  // Claude Sonnet family. Sonnet 4.5 (retired 2026-11-30) and Sonnet 4 (retired
+  // 2026-06-15) are gone from Anthropic's API, so no chain may land on them.
+  "claude-sonnet-5-5": ["claude-sonnet-5", "claude-sonnet-4-6"],
+  "claude-sonnet-5": ["claude-sonnet-4-6", "claude-sonnet-5-5"],
+  "claude-sonnet-4-6": ["claude-sonnet-5", "claude-sonnet-5-5"],
 
   // Claude Haiku family
   "claude-haiku-5-5": ["claude-haiku-4-5-20251001", "claude-haiku-4.5", "claude-haiku-4-5"],
