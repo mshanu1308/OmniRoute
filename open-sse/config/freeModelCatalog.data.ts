@@ -461,13 +461,14 @@ export const FREE_MODEL_BUDGETS: FreeModelBudget[] = [
   { provider: "openrouter", modelId: "nvidia/nemotron-3-ultra-550b-a55b:free", displayName: "NVIDIA: Nemotron 3 Ultra (free)", monthlyTokens: 1200000, creditTokens: 0, freeType: "recurring-daily", poolKey: "openrouter-free", tos: "caution" },
   { provider: "openrouter", modelId: "nvidia/nemotron-3.5-lightning:free", displayName: "NVIDIA: Nemotron 3.5 Lightning (free)", monthlyTokens: 1200000, creditTokens: 0, freeType: "recurring-daily", poolKey: "openrouter-free", tos: "caution" },
   { provider: "openrouter", modelId: "nvidia/nemotron-3.5-super-vl:free", displayName: "NVIDIA: Nemotron 3.5 Super VL (free)", monthlyTokens: 1200000, creditTokens: 0, freeType: "recurring-daily", poolKey: "openrouter-free", tos: "caution" },
-  { provider: "openrouter", modelId: "particle-ai/particle-1:free", displayName: "Particle AI: Particle-1 (free)", monthlyTokens: 1200000, creditTokens: 0, freeType: "recurring-daily", poolKey: "openrouter-free", tos: "caution" },
   { provider: "openrouter", modelId: "recursive/flint-v1.0:free", displayName: "Recursive: Flint (free)", monthlyTokens: 1200000, creditTokens: 0, freeType: "recurring-daily", poolKey: "openrouter-free", tos: "caution" },
   { provider: "openrouter", modelId: "auto", displayName: "Auto (Best Available)", monthlyTokens: 0, creditTokens: 0, freeType: "discontinued", poolKey: "openrouter-free", tos: "caution" },
   { provider: "openrouter", modelId: "stealth/ox-alpha", displayName: "Stealth Ox Alpha (free)", monthlyTokens: 0, creditTokens: 0, freeType: "discontinued", poolKey: "openrouter-free", tos: "caution" },
   { provider: "openrouter", modelId: "liquid/lfm-2.5-2.6b:free", displayName: "LiquidAI: LFM2.5-2.6B (free)", monthlyTokens: 0, creditTokens: 0, freeType: "discontinued", poolKey: "openrouter-free", tos: "caution" },
   // api-public https://openrouter.ai/api/v1/models (2026-12-10) no longer lists the :free variant (removed 2026-12-07); only the paid baidu/ernie-5.5-flash-preview remains.
   { provider: "openrouter", modelId: "baidu/ernie-5.5-flash-preview:free", displayName: "Baidu: ERNIE-5.5-Flash-Preview (free)", monthlyTokens: 0, creditTokens: 0, freeType: "discontinued", poolKey: "openrouter-free", tos: "caution" },
+  // freemodelboard.com/changes (2026-12-10): OpenRouter removed the :free variant on 2026-12-10.
+  { provider: "openrouter", modelId: "particle-ai/particle-1:free", displayName: "Particle AI: Particle-1 (free)", monthlyTokens: 0, creditTokens: 0, freeType: "discontinued", poolKey: "openrouter-free", tos: "caution" },
   // evidence: public-page https://gen.pollinations.ai/docs (2026-12-02)
   // “Use a secret key from enter.pollinations.ai for generation requests.”
   { provider: "pollinations", modelId: "openai", displayName: "OpenAI (Pollinations)", monthlyTokens: 0, creditTokens: 0, freeType: "discontinued", poolKey: "pollinations", tos: "caution" },

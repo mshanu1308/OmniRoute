@@ -82,7 +82,7 @@ test("a custom Gemini speech model is selectable, uses the default voice, and le
   assert.ok(!catalog.some((model) => model.id === `gemini/${modelId}`));
   const options = await listPlaygroundModels();
   assert.equal(options.find((model) => model.id === modelId)?.qualifiedId, publicId);
-  assert.ok(options.some((model) => model.id === "gemini-2.5-flash-preview-tts"));
+  assert.ok(options.some((model) => model.id === "gemini-3.8-flash-tts"));
   assert.ok(options.every((model) => model.type === "audio" && model.subtype === "speech"));
 
   const upstream = t.mock.method(globalThis, "fetch", async (url, init) => {
