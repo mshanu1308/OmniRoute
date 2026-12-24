@@ -20,9 +20,10 @@ test("resolveModelAlias: returns original for non-deprecated model", () => {
 });
 
 test("resolveModelAlias: resolves deprecated Gemini model", () => {
-  assert.equal(resolveModelAlias("gemini-pro"), "gemini-2.5-pro");
-  assert.equal(resolveModelAlias("gemini-1.5-pro"), "gemini-2.5-pro");
-  assert.equal(resolveModelAlias("gemini-1.5-flash"), "gemini-2.5-flash");
+  // Gemini 2.5 Pro / Flash were deprecated 2026-12-01, so legacy ids skip them.
+  assert.equal(resolveModelAlias("gemini-pro"), "gemini-3.8-flash");
+  assert.equal(resolveModelAlias("gemini-1.5-pro"), "gemini-3.8-flash");
+  assert.equal(resolveModelAlias("gemini-1.5-flash"), "gemini-3.8-flash");
   // Retired 2.0 Flash-Lite (Google shutdown 2026-06-01) + renamed flash-lite preview
   // both forward to the live GA gemini-3.1-flash-lite.
   assert.equal(resolveModelAlias("gemini-2.0-flash-lite"), "gemini-3.1-flash-lite");
@@ -37,6 +38,33 @@ test("resolveModelAlias: resolves deprecated Claude model", () => {
   // were themselves retired on 2026-06-15. These are the replacements Anthropic publishes.
   assert.equal(resolveModelAlias("claude-3-opus-20240229"), "claude-opus-4-8");
   assert.equal(resolveModelAlias("claude-3-5-sonnet-latest"), "claude-sonnet-4-6");
+});
+
+test("resolveModelAlias: forwards retired Claude Sonnet 4.5 to Sonnet 5.5", () => {
+  assert.equal(resolveModelAlias("claude-sonnet-4-5-20250929"), "claude-sonnet-5-5");
+  assert.equal(resolveModelAlias("claude-sonnet-4-5"), "claude-sonnet-5-5");
+  assert.equal(resolveModelAlias("claude-sonnet-4.5"), "claude-sonnet-5-5");
+  // The first-party registries no longer list it, so the forward applies there.
+  assert.equal(resolveModelAlias("claude-sonnet-4-5-20250929", "claude"), "claude-sonnet-5-5");
+  assert.equal(resolveModelAlias("claude-sonnet-4.5", "anthropic"), "claude-sonnet-5-5");
+});
+
+test("resolveModelAlias: forwards GPT-5 / o3 (shut down 2026-12-11) to OpenAI's replacements", () => {
+  for (const [from, to] of [
+    ["gpt-5", "gpt-6.2-sol"],
+    ["gpt-5-2025-08-07", "gpt-6.2-sol"],
+    ["gpt-5-mini", "gpt-6.1-terra"],
+    ["gpt-5-mini-2025-08-07", "gpt-6.1-terra"],
+    ["gpt-5-nano", "gpt-6-luna"],
+    ["gpt-5-nano-2025-08-07", "gpt-6-luna"],
+    ["o3", "gpt-6.2-sol"],
+    ["o3-2025-04-16", "gpt-6.2-sol"],
+  ]) {
+    assert.equal(resolveModelAlias(from, "openai"), to, from);
+  }
+  // -pro replacements need reasoning.mode "pro"; they are rejected, not rewritten.
+  assert.equal(resolveModelAlias("o3-pro", "openai"), "o3-pro");
+  assert.equal(resolveModelAlias("gpt-5-pro", "openai"), "gpt-5-pro");
 });
 
 test("resolveModelAlias: does not silently reroute retired OpenAI models", () => {
@@ -56,7 +84,7 @@ test("getDeprecationNotice: returns message for deprecated model", () => {
   const notice = getDeprecationNotice("gemini-pro");
   assert.ok(notice);
   assert.ok(notice.includes("deprecated"));
-  assert.ok(notice.includes("gemini-2.5-pro"));
+  assert.ok(notice.includes("gemini-3.8-flash"));
 });
 
 test("getDeprecationNotice: returns null for non-deprecated model", () => {

@@ -21,7 +21,8 @@ const DOTTED_TO_DASHED: Record<string, string> = {
   "claude-opus-4.6": "claude-opus-4-6",
   "claude-opus-4.5": "claude-opus-4-5",
   "claude-sonnet-4.6": "claude-sonnet-4-6",
-  "claude-sonnet-4.5": "claude-sonnet-4-5",
+  // claude-sonnet-4.5 retired 2026-11-30: it is forwarded to claude-sonnet-5-5 by
+  // BUILT_IN_ALIASES instead (tests/unit/model-deprecation.test.ts).
   "claude-haiku-4.5": "claude-haiku-4-5",
 };
 

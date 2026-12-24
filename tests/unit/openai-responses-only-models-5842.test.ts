@@ -26,7 +26,7 @@ test("openai registry tags gpt-5.5-pro and gpt-5.4-pro as openai-responses", () 
 });
 
 test("openai chat models stay untagged (default /chat/completions path)", () => {
-  for (const id of ["gpt-5.5", "gpt-4o", "gpt-4.1", "o3"]) {
+  for (const id of ["gpt-5.5", "gpt-4o", "gpt-4.1", "o4-mini"]) {
     assert.equal(
       getModelTargetFormat("openai", id),
       null,

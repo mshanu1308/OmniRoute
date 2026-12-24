@@ -422,10 +422,10 @@ export const AUDIO_SPEECH_PROVIDERS: Record<string, AudioProvider> = {
     authType: "apikey",
     authHeader: "x-goog-api-key",
     format: "gemini-tts",
+    // gemini-3.1-flash-tts-preview, gemini-2.5-flash-preview-tts and gemini-2.5-pro-preview-tts
+    // shut down on the Gemini API on 2026-12-18 with no server-side reroute
+    // (https://aistudio.google.com/docs/deprecations); see RETIRED_GEMINI_API_TTS_MODELS.
     models: [
-      { id: "gemini-3.1-flash-tts-preview", name: "Gemini 3.1 Flash TTS" },
-      { id: "gemini-2.5-flash-preview-tts", name: "Gemini 2.5 Flash TTS" },
-      { id: "gemini-2.5-pro-preview-tts", name: "Gemini 2.5 Pro TTS" },
       { id: "gemini-3.8-flash-tts", name: "Gemini 3.8 Flash TTS" },
       { id: "gemini-3.8-flash-lite-tts", name: "Gemini 3.8 Flash-Lite TTS" },
     ],
@@ -931,8 +931,32 @@ export function parseTranscriptionModel(
   return parseAudioModel(modelStr, AUDIO_TRANSCRIPTION_PROVIDERS, dynamicProviders);
 }
 
+/**
+ * Gemini API TTS models Google shut down on 2026-12-18 without rerouting them, mapped to the
+ * replacement Google names (https://aistudio.google.com/docs/deprecations). Only the AI Studio
+ * `google` provider forwards them: Vertex AI publishes its own model lifecycle, so `vertex/...`
+ * ids are left as they are.
+ */
+export const RETIRED_GEMINI_API_TTS_MODELS: Readonly<Record<string, string>> = Object.freeze({
+  "gemini-3.1-flash-tts-preview": "gemini-3.8-flash-tts",
+  "gemini-2.5-flash-preview-tts": "gemini-3.8-flash-tts",
+  "gemini-2.5-pro-preview-tts": "gemini-3.8-flash-tts",
+});
+
 export function parseSpeechModel(modelStr: string | null, dynamicProviders?: AudioProvider[]) {
-  return parseAudioModel(modelStr, AUDIO_SPEECH_PROVIDERS, dynamicProviders);
+  // A bare retired id used to resolve to `google` (listed first), so keep it on `google`.
+  if (modelStr && Object.hasOwn(RETIRED_GEMINI_API_TTS_MODELS, modelStr)) {
+    return { provider: "google", model: RETIRED_GEMINI_API_TTS_MODELS[modelStr] };
+  }
+  const parsed = parseAudioModel(modelStr, AUDIO_SPEECH_PROVIDERS, dynamicProviders);
+  if (
+    parsed.provider === "google" &&
+    parsed.model &&
+    Object.hasOwn(RETIRED_GEMINI_API_TTS_MODELS, parsed.model)
+  ) {
+    return { provider: "google", model: RETIRED_GEMINI_API_TTS_MODELS[parsed.model] };
+  }
+  return parsed;
 }
 
 export function parseTranslationModel(modelStr: string | null, dynamicProviders?: AudioProvider[]) {

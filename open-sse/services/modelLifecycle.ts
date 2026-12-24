@@ -47,6 +47,7 @@ export type ModelLifecycleDecision = {
 };
 
 const OPENAI_SOURCE = OPENAI_MODEL_DEPRECATIONS_URL;
+const PRO_MODE_NOTE = 'Use reasoning.mode "pro" in the Responses API.';
 
 function openAiRecord(
   model: string,
@@ -123,6 +124,14 @@ export const MODEL_LIFECYCLE_RECORDS: readonly ModelLifecycleRecord[] = Object.f
   openAiRecord("gpt-4-0314", "2026-03-26", null, "text"),
   openAiRecord("gpt-4-0125-preview", "2026-03-26", null, "text"),
   openAiRecord("gpt-4-turbo-preview", "2026-03-26", null, "text"),
+  // The -pro ids' replacement is gpt-6.2-sol with reasoning.mode "pro" in the Responses
+  // API, which a plain id rewrite cannot express, so they warn and then reject with
+  // guidance instead of being forwarded (verified 2026-12-10). The non-pro siblings
+  // shutting down the same day forward through BUILT_IN_ALIASES (modelDeprecation.ts).
+  openAiRecord("gpt-5-pro", "2026-12-11", "gpt-6.2-sol", "text", PRO_MODE_NOTE),
+  openAiRecord("gpt-5-pro-2025-10-06", "2026-12-11", "gpt-6.2-sol", "text", PRO_MODE_NOTE),
+  openAiRecord("o3-pro", "2026-12-11", "gpt-6.2-sol", "text", PRO_MODE_NOTE),
+  openAiRecord("o3-pro-2025-06-10", "2026-12-11", "gpt-6.2-sol", "text", PRO_MODE_NOTE),
   // #21894: Mistral retires Codestral 25.08 (codestral-2508, alias codestral-latest) on
   // 2026-12-31 with no replacement ("Deprecated & retired models" table, verified
   // 2026-12-01). Requests warn until then and are rejected with 410 from that date.

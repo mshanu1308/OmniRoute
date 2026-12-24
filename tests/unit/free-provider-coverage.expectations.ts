@@ -579,7 +579,6 @@ export const PROVIDER_EXPECTATIONS: Record<string, ProviderExpectation> = {
       "requests",
       "openrouter-free",
       [
-        "baidu/ernie-5.5-flash-preview:free",
         "google/gemma-4-26b-a4b-it:free",
         "google/gemma-4-31b-it:free",
         "liquid/lfm-3-1.7b:free",
@@ -587,14 +586,19 @@ export const PROVIDER_EXPECTATIONS: Record<string, ProviderExpectation> = {
         "nvidia/nemotron-3-ultra-550b-a55b:free",
         "nvidia/nemotron-3.5-lightning:free",
         "nvidia/nemotron-3.5-super-vl:free",
-        "particle-ai/particle-1:free",
         "recursive/flint-v1.0:free",
       ],
       "caution",
       /50 requests per day.*1,000/i,
       { boost: 24_000_000, lastWave: "E1c" }
     ),
-    discontinued: ["auto", "liquid/lfm-2.5-2.6b:free", "stealth/ox-alpha"],
+    discontinued: [
+      "auto",
+      "baidu/ernie-5.5-flash-preview:free",
+      "liquid/lfm-2.5-2.6b:free",
+      "particle-ai/particle-1:free",
+      "stealth/ox-alpha",
+    ],
   },
   // https://api.xkiro.com/v1/models and https://xkiro.com/ (2026-11-27)
   xkiro: {

@@ -50,7 +50,9 @@ const PROVIDER_MODEL_ALIASES: ProviderModelAliasMap = {
     "claude-opus-4.6": "claude-opus-4-6",
     "claude-opus-4.5": "claude-opus-4-5",
     "claude-sonnet-4.6": "claude-sonnet-4-6",
-    "claude-sonnet-4.5": "claude-sonnet-4-5",
+    // claude-sonnet-4.5 is not here: Sonnet 4.5 retired 2026-11-30 and BUILT_IN_ALIASES
+    // forwards it to claude-sonnet-5-5. Canonicalizing it would mark the id as served by
+    // anthropic and suppress that forward, sending a dead id upstream.
     "claude-haiku-4.5": "claude-haiku-4-5",
   },
   kiro: {

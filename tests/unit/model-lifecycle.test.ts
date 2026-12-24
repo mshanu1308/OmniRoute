@@ -169,3 +169,16 @@ test("a non-lowercase id before its shutdown date still warns", () => {
     model: "gpt-5.6-terra",
   });
 });
+
+test("gpt-5-pro / o3-pro warn before 2026-12-11 and reject after, pointing to Sol pro mode", () => {
+  for (const id of ["gpt-5-pro", "gpt-5-pro-2025-10-06", "o3-pro", "o3-pro-2025-06-10"]) {
+    const before = getModelLifecycleDecision("openai", id, new Date("2026-12-10T12:00:00Z"));
+    assert.equal(before.action, "warn", id);
+    assert.equal(before.shutdownAt, "2026-12-11", id);
+
+    const after = getModelLifecycleDecision("openai", id, new Date("2026-12-11T00:00:00Z"));
+    assert.equal(after.action, "reject", id);
+    assert.equal(after.replacement?.model, "gpt-6.2-sol", id);
+    assert.match(after.replacement?.notes ?? "", /reasoning\.mode "pro"/);
+  }
+});

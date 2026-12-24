@@ -10,25 +10,17 @@ const { normalizeAudioOutput, vertexGenerateSpeech } =
   await import("../../open-sse/executors/vertexMedia.ts");
 
 test("Google Gemini TTS models parse publicly and remap to Gemini credentials", () => {
-  assert.deepEqual(parseSpeechModel("google/gemini-2.5-flash-preview-tts"), {
-    provider: "google",
-    model: "gemini-2.5-flash-preview-tts",
-  });
   assert.deepEqual(parseSpeechModel("google/gemini-3.8-flash-tts"), {
     provider: "google",
     model: "gemini-3.8-flash-tts",
   });
   assert.equal(AUDIO_SPEECH_PROVIDERS.google.credentialProviderId, "gemini");
+  // The three preview TTS ids shut down on the Gemini API on 2026-12-18.
   assert.deepEqual(
     AUDIO_SPEECH_PROVIDERS.google.models.map(({ id }) => id),
-    [
-      "gemini-3.1-flash-tts-preview",
-      "gemini-2.5-flash-preview-tts",
-      "gemini-2.5-pro-preview-tts",
-      "gemini-3.8-flash-tts",
-      "gemini-3.8-flash-lite-tts",
-    ]
+    ["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"]
   );
+  // Vertex AI has its own model lifecycle, so its catalog is unchanged.
   assert.deepEqual(
     AUDIO_SPEECH_PROVIDERS.vertex.models.map(({ id }) => id),
     [
@@ -41,11 +33,24 @@ test("Google Gemini TTS models parse publicly and remap to Gemini credentials", 
   );
 });
 
-test("Gemini 3.8 TTS ships opt-in: the google/vertex default model is unchanged from the release", () => {
-  // Owner decision (2026-11-03): the 3.8 ids are unverified until a live run, so they are appended
-  // after the existing catalog. The first entry (the default and the dashboard example pick) stays
-  // gemini-3.1-flash-tts-preview, exactly as on release/v3.8.53.
-  assert.equal(AUDIO_SPEECH_PROVIDERS.google.models[0].id, "gemini-3.1-flash-tts-preview");
+test("Gemini API TTS ids retired 2026-12-18 forward to gemini-3.8-flash-tts on google only", () => {
+  for (const retired of [
+    "gemini-3.1-flash-tts-preview",
+    "gemini-2.5-flash-preview-tts",
+    "gemini-2.5-pro-preview-tts",
+  ]) {
+    assert.deepEqual(parseSpeechModel(retired), {
+      provider: "google",
+      model: "gemini-3.8-flash-tts",
+    });
+    assert.deepEqual(parseSpeechModel(`google/${retired}`), {
+      provider: "google",
+      model: "gemini-3.8-flash-tts",
+    });
+    assert.deepEqual(parseSpeechModel(`vertex/${retired}`), { provider: "vertex", model: retired });
+  }
+  // The default (first) google model is now a live one; vertex keeps its default.
+  assert.equal(AUDIO_SPEECH_PROVIDERS.google.models[0].id, "gemini-3.8-flash-tts");
   assert.equal(AUDIO_SPEECH_PROVIDERS.vertex.models[0].id, "gemini-3.1-flash-tts-preview");
 });
 
@@ -76,11 +81,11 @@ test("geminiGenerateSpeech sends the exact AI Studio generateContent contract an
     // geminiGenerateSpeech now returns { audio, contentType } (deliberate contract change in #17265).
     const { audio: wav, contentType } = await geminiGenerateSpeech(
       { apiKey: "gemini-key" },
-      { model: "gemini-2.5-flash-preview-tts", text: "Hello", voice: "Kore" }
+      { model: "gemini-3.8-flash-tts", text: "Hello", voice: "Kore" }
     );
     assert.equal(
       captured?.url,
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent"
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent"
     );
     assert.equal(
       (captured?.init.headers as Record<string, string>)["Content-Type"],
@@ -269,7 +274,7 @@ test("handleAudioSpeech returns WAV and defaults the AI Studio voice to Kore", a
   try {
     const response = await handleAudioSpeech({
       body: {
-        model: "google/gemini-2.5-pro-preview-tts",
+        model: "google/gemini-3.8-flash-tts",
         input: "Speak",
       },
       credentials: { apiKey: "gemini-key" },
@@ -365,7 +370,7 @@ test("handleAudioSpeech rejects an AI Studio response without audio", async () =
   try {
     const response = await handleAudioSpeech({
       body: {
-        model: "google/gemini-2.5-flash-preview-tts",
+        model: "google/gemini-3.8-flash-tts",
         input: "Silent",
       },
       credentials: { apiKey: "gemini-key" },
@@ -388,7 +393,7 @@ test("handleAudioSpeech preserves AI Studio upstream errors", async () => {
   try {
     const response = await handleAudioSpeech({
       body: {
-        model: "google/gemini-2.5-flash-preview-tts",
+        model: "google/gemini-3.8-flash-tts",
         input: "Limited",
       },
       credentials: { apiKey: "gemini-key" },

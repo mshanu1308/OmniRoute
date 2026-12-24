@@ -115,7 +115,7 @@ export const anthropicProvider: RegistryEntry = {
       unsupportedParams: ["temperature", "top_p", "top_k"],
     },
     { id: "claude-sonnet-4.6", name: "Claude Sonnet 4.6" },
-    { id: "claude-sonnet-4.5", name: "Claude Sonnet 4.5" },
+    // claude-sonnet-4.5 retired 2026-11-30; BUILT_IN_ALIASES forwards it to claude-sonnet-5-5.
     { id: "claude-haiku-4.5", name: "Claude Haiku 4.5" },
     {
       id: "claude-haiku-5-5",
